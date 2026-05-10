@@ -18,6 +18,7 @@ import nro.models.player.Player;
 //import nro.netty.NettyServer;
 import nro.server.io.Session;
 import nro.services.ClanService;
+import nro.core.loop.GameLoop;
 import nro.utils.Log;
 import nro.utils.TimeUtil;
 import nro.utils.Util;
@@ -203,6 +204,7 @@ public class ServerManager {
     }
 
     private void activeGame() {
+        GameLoop.gI().start();
         long delay = 500;
         new Thread(() -> {
             while (isRunning) {

@@ -15,6 +15,7 @@ import nro.server.Manager;
 import nro.services.Service;
 import nro.utils.Util;
 
+import nro.core.loop.Tickable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,7 +25,7 @@ import java.util.List;
  * @copyright 💖 GirlkuN 💖
  *
  */
-public class Map implements Runnable {
+public class Map implements Tickable {
 
     public static final byte T_EMPTY = 0;
     public static final byte T_TOP = 2;
@@ -126,19 +127,19 @@ public class Map implements Runnable {
     }
 
     @Override
-    public void run() {
-        while (true) {
+    public void tick(long nowMillis) {
+        for (Zone zone : this.zones) {
             try {
-                long st = System.currentTimeMillis();
-                for (Zone zone : this.zones) {
-                    zone.update();
-                }
-                long timeDo = System.currentTimeMillis() - st;
-                Thread.sleep(1000 - timeDo);
+                zone.update();
             } catch (Exception e) {
-//                Logger.logException(Map.class, e, "Lỗi update map " + this.mapName);
+                // Log error if needed, but don't let one zone crash the whole map/loop
             }
         }
+    }
+
+    @Override
+    public int periodMs() {
+        return 1000;
     }
 
     public void initMob(byte[] mobTemp, byte[] mobLevel, double[] mobHp, short[] mobX, short[] mobY) {

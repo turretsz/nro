@@ -16,6 +16,7 @@ import nro.jdbc.daos.ShopDAO;
 import nro.lib.RandomCollection;
 import nro.manager.*;
 import nro.models.*;
+import nro.core.loop.GameLoop;
 import nro.models.clan.Clan;
 import nro.models.clan.ClanMember;
 import nro.models.intrinsic.Intrinsic;
@@ -306,7 +307,7 @@ public class Manager {
                 MAPS.add(map);
                 map.initMob(mapTemp.mobTemp, mapTemp.mobLevel, mapTemp.mobHp, mapTemp.mobX, mapTemp.mobY);
                 map.initNpc(mapTemp.npcId, mapTemp.npcX, mapTemp.npcY, mapTemp.npcAvatar);
-                new Thread(map, "Update map " + map.mapName).start();
+                GameLoop.gI().register(map);
             }
             // new Thread(()-> {
             // try {
