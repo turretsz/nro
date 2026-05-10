@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mariadb:10.4
+    container_name: nro-mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpassword
+      MARIADB_DATABASE: hashirama
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./Hashirama/Sql/nrofree2025_11thang3.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  game-server:
+    build:
+      context: ./Hashirama
+      dockerfile: Dockerfile
+    container_name: nro-game-server
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "14445:14445"
+      - "8080:8080"
+    volumes:
+      - ./Hashirama/data:/app/data
+      - ./Hashirama/config:/app/config
+      - ./Hashirama/resources:/app/resources
+      - ./Hashirama/log:/app/log
+      - ./Hashirama/mob:/app/mob
+      - ./Hashirama/Eff:/app/Eff
+
+  login-server:
+    build:
+      context: ./ServerLogin
+      dockerfile: Dockerfile
+    container_name: nro-login-server
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./ServerLogin/server.ini:/app/server.ini
