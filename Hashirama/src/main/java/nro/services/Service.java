@@ -728,7 +728,7 @@ public class Service {
                 msg.writer().writeDouble(player.nPoint.dame);// dam base
                 msg.writer().writeDouble(player.nPoint.def);// def full
                 msg.writer().writeByte(player.nPoint.crit);// crit full
-                msg.writer().writeDouble(player.nPoint.tiemNang);
+                msg.writer().writeLong((long) player.nPoint.tiemNang);
                 msg.writer().writeShort(100);
                 msg.writer().writeDouble(player.nPoint.defg);
                 msg.writer().writeByte(player.nPoint.critg);
@@ -754,7 +754,7 @@ public class Service {
             msg.writer().writeUTF(pl.name);
             msg.writer().writeByte(0); // cPK
             msg.writer().writeByte(pl.typePk);
-            msg.writer().writeDouble(pl.nPoint.power);
+            msg.writer().writeLong((long) pl.nPoint.power);
             msg.writer().writeShort(0);
             msg.writer().writeShort(0);
             msg.writer().writeByte(pl.gender);
@@ -1088,6 +1088,7 @@ public class Service {
                 msg.writer().writeByte((int) pl.id);
                 msg.writer().writeShort(pl.location.x);
                 msg.writer().writeShort(pl.location.y);
+                msg.writer().writeLong((long) pl.nPoint.power);
                 pl.sendMessage(msg);
                 msg.cleanup();
             } else {
@@ -1959,8 +1960,8 @@ public class Service {
                 msg.writer().writeDouble(pl.pet.nPoint.dame); // damefull
                 msg.writer().writeUTF(pl.pet.name); // name
                 msg.writer().writeUTF(getCurrStrLevel(pl.pet)); // curr level
-                msg.writer().writeDouble(pl.pet.nPoint.power); // power
-                msg.writer().writeDouble(pl.pet.nPoint.tiemNang); // tiềm năng
+                msg.writer().writeLong((long) pl.pet.nPoint.power); // power
+                msg.writer().writeLong((long) pl.pet.nPoint.tiemNang); // tiềm năng
                 msg.writer().writeByte(pl.pet.getStatus()); // status
                 msg.writer().writeShort(pl.pet.nPoint.stamina); // stamina
                 msg.writer().writeShort(pl.pet.nPoint.maxStamina); // stamina full
@@ -2044,7 +2045,7 @@ public class Service {
             Player pl = player.zone.getPlayerInMap(playerId);
             if (pl != null) {
                 msg.writer().writeInt(playerId);
-                msg.writer().writeDouble(pl.nPoint.power);
+                msg.writer().writeLong((long) pl.nPoint.power);
                 msg.writer().writeUTF(Service.getInstance().getCurrStrLevel(pl));
                 player.sendMessage(msg);
             }

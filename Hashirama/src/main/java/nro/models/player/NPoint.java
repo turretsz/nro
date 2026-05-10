@@ -1833,16 +1833,49 @@ public class NPoint {
     //**************************************************************************
     //POWER - TIEM NANG
     public void powerUp(double power) {
-        if(power >= 9_000_000_000_000_000L){
-        this.power += 9_000_000_000_000_000L;
-        }else{
-        this.power += power;
+        if (power > 0) {
+            if (power >= 9_000_000_000_000_000L) {
+                this.power += 9_000_000_000_000_000L;
+            } else {
+                this.power += power;
+            }
         }
+        sanitise();
         TaskService.gI().checkDoneTaskPower(player, this.power);
     }
 
     public void tiemNangUp(double tiemNang) {
-        this.tiemNang += tiemNang;
+        if (tiemNang > 0) {
+            this.tiemNang += tiemNang;
+        }
+        sanitise();
+    }
+
+    public void sanitise() {
+        if (this.power < 0 || Double.isNaN(this.power)) {
+            this.power = 0;
+        }
+        if (this.tiemNang < 0 || Double.isNaN(this.tiemNang)) {
+            this.tiemNang = 0;
+        }
+        if (this.hpg < 0) {
+            this.hpg = 0;
+        }
+        if (this.mpg < 0) {
+            this.mpg = 0;
+        }
+        if (this.dameg < 0) {
+            this.dameg = 0;
+        }
+        if (this.defg < 0) {
+            this.defg = 0;
+        }
+        if (this.hp < 0 || Double.isNaN(this.hp)) {
+            this.hp = 0;
+        }
+        if (this.mp < 0 || Double.isNaN(this.mp)) {
+            this.mp = 0;
+        }
     }
 
     public void increasePoint(byte type, short point) {
@@ -1989,43 +2022,22 @@ public class NPoint {
     }
 
     public void setAttributeOverLimit() {
-        int max = Integer.MAX_VALUE;
-        int min = -100000000;
-        if (this.hpMax < 0) {
-            if (this.hpMax < min) {
-                this.hpMax = max;
-            } else {
-                this.hpMax = 1;
-            }
+        if (this.hpMax < 0 || Double.isNaN(this.hpMax) || Double.isInfinite(this.hpMax)) {
+            this.hpMax = 1;
         }
-        if (this.mpMax < 0) {
-            if (this.mpMax < min) {
-                this.mpMax = max;
-            } else {
-                this.mpMax = 1;
-            }
+        if (this.mpMax < 0 || Double.isNaN(this.mpMax) || Double.isInfinite(this.mpMax)) {
+            this.mpMax = 1;
         }
-        if (this.dame < 0) {
-            if (this.dame < min) {
-                this.dame = max;
-            } else {
-                this.dame = 1;
-            }
+        if (this.dame < 0 || Double.isNaN(this.dame) || Double.isInfinite(this.dame)) {
+            this.dame = 1;
         }
-        if (this.def < 0) {
-            if (this.def < min) {
-                this.def = max;
-            } else {
-                this.def = 1;
-            }
+        if (this.def < 0 || Double.isNaN(this.def) || Double.isInfinite(this.def)) {
+            this.def = 1;
         }
-        if (this.crit < 0) {
-            if (this.crit < min) {
-                this.crit = max;
-            } else {
-                this.crit = 1;
-            }
+        if (this.crit < 0 || Double.isNaN(this.crit) || Double.isInfinite(this.crit)) {
+            this.crit = 1;
         }
+        sanitise();
         setHp();
         setMp();
     }
